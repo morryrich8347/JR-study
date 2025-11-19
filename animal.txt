@@ -3,3 +3,24 @@ git status
 git commit -m "Add animal.txt"
 git log --oneline
 git add .\animal.txt
+
+
+1) git init
+:오른쪽_화살표: 프로젝트를 Git으로 관리 시작하기
+git init
+
+2) git status
+:오른쪽_화살표: 어떤 파일이 변경되었는지 확인
+git status
+
+3) git add
+:오른쪽_화살표: 커밋할 파일 선택하기 (스테이징)
+:두꺼운_확인_표시: 특정 파일만 추가
+git add 파일명
+git add animal.txt
+:두꺼운_확인_표시: 변경된 모든 파일 추가
+git add . (이건 아직 안배움)
+
+4) git commit -m "메시지"
+:오른쪽_화살표: 변경 내용을 기록(버전 생성)
+git commit -m "작업 내용 요약"
