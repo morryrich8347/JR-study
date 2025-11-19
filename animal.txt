@@ -1,1 +1,5 @@
 강아지
+git status
+git commit -m "Add animal.txt"
+git log --oneline
+git add .\animal.txt
