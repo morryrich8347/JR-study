@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우주 테마 포트폴리오</title>
+    <style>
+        /* 폰트 및 기본 설정 */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        :root {
+            /* 우주 테마 색상 변수 */
+            --color-dark: #0A0F1D; 
+            --color-light: #F0F4F8;
+            --color-primary: #8C47FF; /* 보라색 계열 */
+            --color-secondary: #00BFFF; /* 밝은 파란색 계열 */
+            --color-accent: #FFD700; /* 금색 계열 */
+            --color-card: rgba(10, 15, 29, 0.7); /* 반투명 배경 */
+            --color-text: #E0E7F1;
+            --color-shadow: rgba(140, 71, 255, 0.5);
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-text);
+            background: linear-gradient(135deg, #0A0F1D 0%, #151D33 50%, #0A0F1D 100%);
+            /* 우주 배경 효과 */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 800 800"><circle cx="100" cy="100" r="1" fill="white" /><circle cx="300" cy="500" r="0.5" fill="white" /><circle cx="600" cy="200" r="1.5" fill="white" /><circle cx="400" cy="700" r="0.8" fill="white" /><circle cx="750" cy="450" r="1.2" fill="white" /><circle cx="50" cy="650" r="0.7" fill="white" /><circle cx="700" cy="50" r="1" fill="white" /><circle cx="200" cy="400" r="0.9" fill="white" /><circle cx="550" cy="350" r="1.1" fill="white" /><circle cx="350" cy="150" r="0.6" fill="white" /></svg>');
+            background-repeat: repeat;
+            min-height: 100vh;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* 공통 스타일 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--color-shadow);
+        }
+
+        /* 헤더/내비게이션 */
+        header {
+            background-color: var(--color-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            transition: background-color var(--transition-speed);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-accent);
+            text-shadow: 0 0 5px var(--color-accent);
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: color var(--transition-speed), background-color var(--transition-speed);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+            background-color: rgba(140, 71, 255, 0.2);
+        }
+
+        /* 1. 성명 및 소개 섹션 */
+        #hero {
+            background: linear-gradient(180deg, rgba(10, 15, 29, 0.9) 0%, rgba(10, 15, 29, 0.4) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding-top: 0;
+        }
+
+        .hero-content {
+            background: var(--color-card);
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 800px;
+            box-shadow: 0 0 30px var(--color-shadow);
+            transform-style: preserve-3d;
+            animation: fadeIn 1s ease-out;
+            border: 1px solid var(--color-primary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            text-shadow: 0 0 15px var(--color-shadow);
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            font-weight: 300;
+            color: var(--color-secondary);
+        }
+
+        /* 2. 자기소개 섹션 */
+        #about {
+            background-color: var(--color-dark);
+        }
+
+        .bio-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .bio-card {
+            background: var(--color-card);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            border-left: 5px solid var(--color-primary);
+            transform: perspective(1000px) rotateX(0deg); /* 입체감 초기화 */
+        }
+
+        .bio-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px); /* 입체감 효과 */
+            box-shadow: 0 20px 40px var(--color-shadow);
+        }
+
+        .bio-card h3 {
+            color: var(--color-accent);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .bio-card p {
+            font-size: 1em;
+            color: var(--color-text);
+        }
+
+        /* 3. 연락처 섹션 */
+        #contact {
+            background-color: #151D33;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            background: var(--color-card);
+            padding: 20px 30px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: background-color var(--transition-speed), transform var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .contact-item:hover {
+            background-color: rgba(140, 71, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .contact-item h4 {
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+        }
+
+        .contact-item a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        /* 4. 푸터 */
+        footer {
+            background-color: var(--color-dark);
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(140, 71, 255, 0.3);
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        /* 부드러운 애니메이션을 위한 공통 클래스 */
+        .animated-button {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 20px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+            color: var(--color-light);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px var(--color-shadow);
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .animated-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: all var(--transition-speed) ease;
+            z-index: -1;
+        }
+
+        .animated-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px var(--color-shadow);
+        }
+
+        .animated-button:hover::before {
+            left: 100%;
+        }
+
+        /* 마우스 클릭 이벤트 반영을 위한 JS 스타일 */
+        .clicked {
+            /* 마우스 클릭 시 밝게 빛나는 효과 */
+            box-shadow: 0 0 25px var(--color-accent), 0 0 50px var(--color-accent);
+            transform: scale(0.98);
+        }
+
+        /* 반응형 디자인 */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 2em;
+            }
+
+            .hero-content h1 {
+                font-size: 3em;
+            }
+
+            .hero-content p {
+                font-size: 1.2em;
+            }
+            
+            nav {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .nav-links {
+                margin-top: 10px;
+            }
+
+            .nav-links a {
+                margin: 0 10px;
+            }
+
+            section {
+                padding: 60px 10px;
+            }
+
+            .bio-card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">ASTRO-PORTFOLIO</div>
+                <div class="nav-links">
+                    <a href="#hero">홈</a>
+                    <a href="#about">소개</a>
+                    <a href="#contact">연락</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>홍 길 동</h1>
+            <p>미지의 영역을 탐험하는 개발자</p>
+            <a href="#about" class="animated-button">탐험 시작</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>자기소개서</h2>
+            <div class="bio-card-grid">
+                <div class="bio-card">
+                    <h3>비전 (Vision)</h3>
+                    <p>사용자에게 감동을 주는 **혁신적인** 웹 경험을 창출하는 것을 목표로 합니다. 끊임없이 새로운 기술을 학습하며 우주와 같은 무한한 가능성을 웹에 담아내고자 합니다.</p>
+                </div>
+                <div class="bio-card">
+                    <h3>핵심 역량 (Core Skills)</h3>
+                    <p>**HTML/CSS**를 기반으로 반응형 웹 디자인 및 애니메이션 구현에 능숙합니다. **JavaScript**를 활용하여 동적 상호작용 및 웹 기능을 구현하는 데 집중하고 있습니다.</p>
+                </div>
+                <div class="bio-card">
+                    <h3>경험 및 성장 (Experience)</h3>
+                    <p>다수의 정적 웹사이트 프로젝트를 통해 **깔끔하고 유지보수가 용이한** 코드 작성 능력을 길렀습니다. 디자인 요구사항을 기술적으로 구현하는 데 강점을 가지고 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>연락처</h2>
+            <div class="contact-info">
+                <div class="contact-item" id="email-item">
+                    <h4>이메일</h4>
+                    <a href="mailto:gildong.hong@example.com">gildong.hong@example.com</a>
+                </div>
+                <div class="contact-item" id="github-item">
+                    <h4>GitHub</h4>
+                    <a href="https://github.com/your-username" target="_blank">github.com/your-username</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 홍길동. All Rights Reserved. | Astro-Portfolio Project.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactItems = document.querySelectorAll('.contact-item');
+
+            contactItems.forEach(item => {
+                // 마우스 클릭 이벤트 (mousedown, mouseup)
+                item.addEventListener('mousedown', () => {
+                    item.classList.add('clicked');
+                });
+
+                item.addEventListener('mouseup', () => {
+                    // 클릭 효과를 잠시 유지 후 제거
+                    setTimeout(() => {
+                        item.classList.remove('clicked');
+                    }, 100); 
+                });
+
+                // 마우스가 영역을 벗어났을 때 효과 제거 (안전성)
+                item.addEventListener('mouseleave', () => {
+                    item.classList.remove('clicked');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
